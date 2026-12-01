@@ -1,0 +1,10 @@
+/* Infosys 5-Day Coding Plan
+   A calm, printed-timetable look: hanging times, hairlines, one accent.
+   Type: Geist + Geist Mono. Light and dark follow the system. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0b0c);--ink:light-dark(#111113,#ededef);--mut:light-dark(#66666b,#9a9aa0);--faint:light-dark(#a3a3a8,#5d5d63);
+--line:light-dark(#ececee,#1e1e21);--soft:light-dark(#f6f6f7,#141416);
+--ac:light-dark(#0a7d55,#3ddc97);--acs:light-dark(#e9f5ef,#11241b);
+--E:light-dark(#0a7d55,#3ddc97);--M:light-dark(#b45309,#f5a524);--H:light-dark(#be123c,#fb7185)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
