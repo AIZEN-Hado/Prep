@@ -247,5 +247,36 @@ B('22:00','22:00','rest','Sleep at 22:00',['8 hours tonight. Solving more proble
 ];
 
 const TPL=[
+['Read all input (Python) — works for any line layout',`import sys
 
+def solve(n, arr):
+    # your logic here
+    return sum(arr)
+
+def main():
+    data = sys.stdin.read().split()
+    idx = 0
+    n = int(data[idx]); idx += 1
+    arr = list(map(int, data[idx:idx + n])); idx += n
+    print(solve(n, arr))
+
+main()`],
+['Multiple test cases (Python)',`import sys
+data = sys.stdin.read().split()
+idx = 0
+t = int(data[idx]); idx += 1
+out = []
+for _ in range(t):
+    n = int(data[idx]); idx += 1
+    arr = list(map(int, data[idx:idx + n])); idx += n
+    out.append(str(max(arr)))   # replace with your answer
+print(" ".join(out))           # or "\\n".join(out) style: one per line`],
+['Read a grid / strings (Python)',`import sys
+data = sys.stdin.read().split()
+r, c = int(data[0]), int(data[1])
+nums = list(map(int, data[2:2 + r * c]))
+grid = [nums[i * c:(i + 1) * c] for i in range(r)]
+
+# a line of text with spaces: use input() instead
+# s = input().strip()`]
 ];
