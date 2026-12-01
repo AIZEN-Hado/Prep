@@ -32,4 +32,16 @@ function dayHTML(d){
 }
 
 DAYS.forEach(d=>{document.getElementById('v-day'+d.n).innerHTML=dayHTML(d)});
+// ---- overview table, code templates, copy buttons ----
+document.getElementById('glance').innerHTML=DAYS.map(d=>{const ps=d.blocks.flatMap(b=>b.probs);const core=ps.filter(p=>!p.bonus).length;
+ return `<tr><td><a href="#day${d.n}">Day ${d.n}</a></td><td>${esc(d.dl)}</td><td>${esc(d.topics)}</td><td>${core} core${ps.length>core?' + '+(ps.length-core)+' bonus':''}</td></tr>`}).join('')+
+ '<tr><td><a href="#exam">Exam</a></td><td>Sun 6 Dec</td><td>Warm-up, cheat sheet, the 180-minute plan</td><td>—</td></tr>';
+
+document.getElementById('tpl').innerHTML=TPL.map((t,i)=>`<div style="margin:14px 0"><b>${esc(t[0])}</b><pre><button type="button" class="cp" data-i="${i}">Copy</button><code id="code${i}"></code></pre></div>`).join('');
+TPL.forEach((t,i)=>{document.getElementById('code'+i).textContent=t[1]});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button.cp');if(!t)return;
+  const code=TPL[+t.dataset.i][1];
+  try{navigator.clipboard.writeText(code).then(()=>{t.textContent='Copied';setTimeout(()=>t.textContent='Copy',1500)},()=>{t.textContent='Select & copy'})}catch(err){t.textContent='Select & copy'}
+});
 }
