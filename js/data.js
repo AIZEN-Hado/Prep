@@ -216,7 +216,34 @@ P(1732,'find-the-highest-altitude','Find the Highest Altitude','E',20,'Running s
 P(1423,'maximum-points-you-can-obtain-from-cards','Maximum Points You Can Obtain from Cards','M',60,'Taking k from the ends = total − (minimum sum of a window of size n−k in the middle). Fixed sliding window.')]),
 B('21:00','21:45','review','Review mini-mock + redo',['What went wrong — input? pattern? edge case? time? Write it in Mistakes.','Re-code anything you missed. Then the top 2 of your redo list.']),
 notes('21:45','22:15',['Write your top 5 mistakes so far on a separate page: this becomes tomorrow’s cheat sheet.']),
-sleep('Tomorrow is two full exam simulations.')]}
+sleep('Tomorrow is two full exam simulations.')]},
+
+{n:5,date:'2026-12-05',dl:'Sat 5 Dec',title:'Two full exam simulations',topics:'2 × 3-hour mocks · review · final redo · cheat sheet',
+goal:'Practice the exam itself: the order you attack problems, brute force for partial marks, and staying calm when stuck. Hints for mock problems are hidden — open them only during review.',
+blocks:[
+wake('Light day for the brain before mocks: don’t open new tutorials.'),
+B('06:45','07:30','review','Warm-up',['3 easy problems from your redo list, 15 min each, full stdin programs.']),
+meal('07:30','08:00','Breakfast'),
+B('08:00','08:15','rest','Set up like the real exam',['Phone in another room. One browser window. 3-hour timer.','Treat the three problems below as Q1/Q2/Q3. Don’t open them until the timer starts.']),
+B('08:15','11:15','mock','MOCK 1 — 180 minutes',['Follow the Exam tab’s minute plan exactly: read all 3 (0–15), easiest first (15–60), second (63–125), brute force on the hardest (125–165), fix failing cases (165–180).','Q3 is meant to be hard. An O(n²) solution or a brute force counts.'],[
+P(1189,'maximum-number-of-balloons','Maximum Number of Balloons','E',30,'Counter(text). Answer = min(b, a, l//2, o//2, n).'),
+P(438,'find-all-anagrams-in-a-string','Find All Anagrams in a String','M',60,'Fixed window of len(p). Keep a count of window letters; compare with Counter(p) as you slide.'),
+P(300,'longest-increasing-subsequence','Longest Increasing Subsequence','M',60,'O(n²) DP: dp[i] = 1 + max(dp[j]) for j < i with a[j] < a[i]. Answer = max(dp). (Faster O(n log n) exists — not needed.)')]),
+B('11:15','11:45','rest','Break + snack',['Walk. Don’t check solutions yet.']),
+B('11:45','13:00','review','Review Mock 1',['For each problem: what did you do in the first 10 minutes? Was the order right?','Read a good solution for anything not fully solved. Close it. Re-code it from memory.','Add every miss to the Redo list.']),
+meal('13:00','13:45','Lunch + walk'),
+nap('13:45','14:05'),
+B('14:05','17:05','mock','MOCK 2 — 180 minutes',['Same rules. This time, write all three as full stdin programs before testing on LeetCode.'],[
+P(1700,'number-of-students-unable-to-eat-lunch','Number of Students Unable to Eat Lunch','E',30,'Count students who want 0 and 1. Go through sandwiches in order; stop when no student wants the top one. Remaining count = answer.'),
+P(525,'contiguous-array','Contiguous Array','M',60,'Treat 0 as −1. Longest subarray with sum 0: dict of first index of each prefix sum, start {0: −1}.'),
+P(322,'coin-change','Coin Change','M',60,'dp[x] = min(dp[x − c] + 1) over coins c; dp[0] = 0; unreachable = infinity → return −1.')]),
+brk('17:05','17:20'),
+B('17:20','18:30','review','Review Mock 2',['Same review as Mock 1. Compare: did you do better at the order and brute force than in the morning?']),
+meal('18:30','19:15','Dinner'),
+B('19:15','20:45','review','Final redo round',['Everything still on the Redo list. 15 min max each. Clean solves only count.']),
+B('20:45','21:30','review','Write your one-page cheat sheet',['The stdin template.','The pattern-trigger table (short version).','The constraint → speed table.','Your top 5 personal mistakes.','The exam minute plan in 5 lines.']),
+B('21:30','22:00','rest','Prepare for tomorrow',['Re-read your exam email: time, link, login, ID, language rules, system check.','Laptop charged, charger and phone hotspot ready.','Clothes and water bottle out.']),
+B('22:00','22:00','rest','Sleep at 22:00',['8 hours tonight. Solving more problems tonight won’t help as much as sleeping well.'])]}
 ];
 
 const TPL=[
