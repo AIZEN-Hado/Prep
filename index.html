@@ -137,6 +137,17 @@
   <p>Search the problem name + "NeetCode" or "take U forward" on YouTube for a 10–15 minute walkthrough. Watch at 1.5×, then close it and code it yourself. LeetCode's Editorial and Discuss tabs work too.</p>
 </section>
 
+<section class="view" id="v-redo">
+  <h2>Redo list</h2>
+  <p class="goal">Every problem you needed a hint or solution for goes here (tap ↺ on any problem). In each evening's redo block, solve these again from a blank file. Remove one only when you solve it cleanly twice on different days.</p>
+  <ul class="probs" id="redoList"></ul>
+  <h3>Add your own</h3>
+  <form id="addForm" style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="addIn" placeholder="e.g. mock 1 Q2 — window shrink bug" aria-label="New redo item"><button class="btn" type="submit">Add</button></form>
+  <ul class="probs" id="customList"></ul>
+  <h3>Reset</h3>
+  <p><button class="btn ghost" id="resetBtn" type="button">Clear all progress on this device</button> <span id="resetMsg" class="mins"></span></p>
+</section>
+
 </main>
 <div class="wrap"><footer>Exam pattern details are from candidate reports and prep sites and can change per drive — your exam email is the authority. Problem links go to LeetCode and HackerRank (free accounts).</footer></div>
 </body>
