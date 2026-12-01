@@ -100,6 +100,15 @@ function renderStrip(){
   items.push({h:'#exam',l:'Exam',dt:'6 Dec',pct:0,today:tk==='2026-12-06'});
   document.getElementById('strip').innerHTML=items.map(x=>`<a class="sd${x.today?' today':''}" href="${x.h}"><i><em style="width:${x.pct}%"></em></i><span class="sl">${x.l}</span><span class="sdate">${x.dt}</span></a>`).join('');
 }
+// ---- countdown and "now" highlight ----
+function markNow(){
+  const now=new Date(),hm=pad(now.getHours())+':'+pad(now.getMinutes());const tk=todayKey();
+  document.querySelectorAll('.blk.now').forEach(x=>x.classList.remove('now'));
+  const d=DAYS.find(x=>x.date===tk);if(d){document.querySelectorAll(`.blk[data-day="${d.n}"]`).forEach(b=>{if(hm>=b.dataset.s&&hm<b.dataset.e)b.classList.add('now')})}
+  const exam=new Date(2026,11,6);const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const days=Math.round((exam-today)/864e5);
+  document.getElementById('cd').textContent=days>0?days:days===0?'0':'✓';document.getElementById('cdl').textContent=days>1?'days to exam':days===1?'day to exam':days===0?'exam is today — good luck':'done';
+}
 
-renderRedo();refresh();route();
+renderRedo();refresh();markNow();route();setInterval(markNow,60000);
 }
