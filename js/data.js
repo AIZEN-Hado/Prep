@@ -69,7 +69,57 @@ P(66,'plus-one','Plus One','E',20,'Walk from the end. Digit < 9 → add 1 and re
 meal('18:50','19:30','Dinner'),
 redo('19:30','21:30'),
 notes('21:30','22:15',['Write the "Read all input" template in your notebook by hand.']),
-sleep('Tomorrow: dict and Counter.')]}
+sleep('Tomorrow: dict and Counter.')]},
+
+{n:2,date:'2026-12-02',dl:'Wed 2 Dec',title:'Hashing (dict, Counter, set) & sorting',topics:'dict · Counter · set · sorting with keys · intervals',
+goal:'By tonight, whenever a problem says "count", "seen before", "duplicate" or "group", you reach for a dict without thinking.',
+blocks:[
+wake(),
+B('06:45','07:15','review','Morning recall',['Pick 2 problems from your redo list (or 2 from yesterday). Blank file, 15 min each, no hints.']),
+B('07:15','08:15','learn','Learn: hashing',[
+'<span class="mn">07:15–07:30</span> dict: <code>d[k] = v</code>, <code>d.get(k, 0)</code>, <code>k in d</code>, looping <code>for k, v in d.items()</code>.',
+'<span class="mn">07:30–07:45</span> <code>from collections import Counter, defaultdict</code>. <code>Counter(s)</code>, <code>.most_common(k)</code>, <code>defaultdict(list)</code>.',
+'<span class="mn">07:45–08:00</span> set: <code>add</code>, <code>in</code> (fast!), <code>&</code> intersection, <code>|</code> union. <code>x in list</code> is slow; <code>x in set</code> is fast.',
+'<span class="mn">08:00–08:15</span> The "complement" trick: walk the array, for each x ask "have I already seen target − x?" Type the Two Sum solution from Toolkit.']),
+meal('08:15','08:35','Breakfast'),
+B('08:35','11:05','solve','Set A — hashing basics',['~15–18 min each.'],[
+P(1,'two-sum','Two Sum','E',18,'dict value→index. For each x: if target-x in dict, return both indices; else store x.'),
+P(217,'contains-duplicate','Contains Duplicate','E',8,'len(set(nums)) < len(nums).'),
+P(242,'valid-anagram','Valid Anagram','E',10,'Counter(s) == Counter(t).'),
+P(383,'ransom-note','Ransom Note','E',15,'Count magazine letters; every letter in the note must have enough.'),
+P(387,'first-unique-character-in-a-string','First Unique Character in a String','E',15,'Counter first, then the first index i with count[s[i]] == 1.'),
+P(1512,'number-of-good-pairs','Number of Good Pairs','E',15,'For each x: answer += times x seen so far; then increment its count.'),
+P(169,'majority-element','Majority Element','E',15,'Counter, return key with max count. Bonus: Boyer–Moore voting.'),
+P(349,'intersection-of-two-arrays','Intersection of Two Arrays','E',10,'list(set(a) & set(b)).')]),
+brk('11:05','11:20'),
+B('11:20','13:30','solve','Set B — mapping and grouping (first mediums)',['Easy ~18 min, medium ~35 min.'],[
+P(350,'intersection-of-two-arrays-ii','Intersection of Two Arrays II','E',15,'(Counter(a) & Counter(b)).elements().'),
+P(205,'isomorphic-strings','Isomorphic Strings','E',20,'Two dicts s→t and t→s. Any conflicting mapping → False.'),
+P(290,'word-pattern','Word Pattern','E',20,'Same as 205 with words. Check len(words) == len(pattern) first.'),
+P(49,'group-anagrams','Group Anagrams','M',30,'Key = "".join(sorted(word)). Append the word to groups[key] in a defaultdict(list).'),
+P(347,'top-k-frequent-elements','Top K Frequent Elements','M',30,'[x for x, c in Counter(nums).most_common(k)].')]),
+meal('13:30','14:15','Lunch + walk'),
+nap('14:15','14:35'),
+B('14:35','15:20','learn','Learn: sorting like a pro',[
+'<code>a.sort()</code> changes a; <code>sorted(a)</code> returns new. Both O(n log n).',
+'Custom order: <code>sorted(a, key=lambda x: (-cnt[x], x))</code> → by count descending, then value ascending.',
+'Sorting pairs/intervals: <code>iv.sort(key=lambda p: p[0])</code>, then walk once merging overlaps.',
+'Many "hard-looking" problems become easy after sorting. Always ask: "would sorting help?"']),
+B('15:20','17:05','solve','Set C — sorting',['~18–25 min each.'],[
+P(1051,'height-checker','Height Checker','E',12,'Compare with sorted(heights) and count mismatches.'),
+P(977,'squares-of-a-sorted-array','Squares of a Sorted Array','E',15,'sorted(x*x for x in nums). Bonus: two pointers from both ends.'),
+P(88,'merge-sorted-array','Merge Sorted Array','E',20,'Fill from the back: pointers at end of nums1 data, end of nums2, and the write position.'),
+P(1636,'sort-array-by-increasing-frequency','Sort Array by Increasing Frequency','E',18,'c = Counter(nums); sorted(nums, key=lambda x: (c[x], -x)).'),
+P(56,'merge-intervals','Merge Intervals','M',30,'Sort by start. If start <= last merged end, extend end = max(end, e); else append.')]),
+brk('17:05','17:20'),
+B('17:20','18:50','solve','Set D — medium stretch',['~30–35 min each. Use the 20/30-minute rule strictly.'],[
+P(128,'longest-consecutive-sequence','Longest Consecutive Sequence','M',35,'Put all in a set. Only start counting at x where x-1 is not in the set; count up while x+1 exists.'),
+P(75,'sort-colors','Sort Colors','M',25,'Count 0s, 1s, 2s and overwrite. Bonus: one-pass Dutch flag with 3 pointers.'),
+P(179,'largest-number','Largest Number','M',35,'Sort strings with compare: a before b if a+b > b+a (functools.cmp_to_key). If result starts with "0", return "0".',true)]),
+meal('18:50','19:30','Dinner'),
+redo('19:30','21:30','Then 2 leftovers from Day 1 if any.'),
+notes('21:30','22:15',['Copy the constraint → speed table from Toolkit by hand.']),
+sleep('Tomorrow: two pointers and sliding window.')]}
 ];
 
 const TPL=[
