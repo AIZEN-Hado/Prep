@@ -361,5 +361,48 @@ while lo < hi:
         hi = mid          # mid works, try smaller
     else:
         lo = mid + 1      # mid fails, go bigger
-answer = lo`]
+answer = lo`],
+['Monotonic stack (next greater element)',`ans = [-1] * n
+st = []                      # indices, values decreasing
+for i in range(n):
+    while st and a[i] > a[st[-1]]:
+        ans[st.pop()] = a[i]
+    st.append(i)`],
+['Maths: digits, gcd, sieve, modulo',`import math
+def digit_sum(n):
+    s = 0
+    while n:
+        s += n % 10
+        n //= 10
+    return s
+
+g = math.gcd(12, 18)
+MOD = 10**9 + 7
+
+def sieve(n):
+    is_p = [True] * (n + 1)
+    is_p[0] = is_p[1] = False
+    for p in range(2, int(n ** 0.5) + 1):
+        if is_p[p]:
+            for m in range(p * p, n + 1, p):
+                is_p[m] = False
+    return is_p`],
+['1D DP',`# dp[i] = best answer using the first i items
+dp = [0] * (n + 1)
+dp[0] = 0                    # base case
+for i in range(1, n + 1):
+    take = a[i - 1] + (dp[i - 2] if i >= 2 else 0)
+    skip = dp[i - 1]
+    dp[i] = max(take, skip)
+print(dp[n])`],
+['Sorting tricks',`a.sort()                                  # ascending
+a.sort(reverse=True)                      # descending
+pairs.sort(key=lambda p: (p[0], -p[1]))   # by first asc, second desc
+intervals.sort(key=lambda iv: iv[0])
+merged = []
+for s, e in intervals:
+    if merged and s <= merged[-1][1]:
+        merged[-1][1] = max(merged[-1][1], e)
+    else:
+        merged.append([s, e])`]
 ];
