@@ -85,6 +85,11 @@ summary::-webkit-details-marker{display:none}
 summary::before{content:"+ "}details[open] summary::before{content:"− "}
 summary:hover{color:var(--ink)}
 details p{margin:4px 0 6px;font-size:15px;color:var(--mut);max-width:62ch}
+pre{position:relative;background:#111113;color:#e7e7ea;border-radius:14px;padding:18px 20px;font:13px/1.65 "Geist Mono",ui-monospace,monospace;overflow-x:auto;margin:10px 0}
+pre code{background:none;padding:0;font-size:inherit}
+.cp{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.06);color:#bdbdc2;border:1px solid rgba(255,255,255,.12);border-radius:999px;font:500 12px "Geist",system-ui,sans-serif;padding:6px 12px;cursor:pointer;min-height:30px}
+.cp:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+#tpl>div{margin:28px 0}#tpl b{font-weight:500}
 table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
 th,td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--faint);font-weight:500}
