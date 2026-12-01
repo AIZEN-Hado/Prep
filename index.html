@@ -97,6 +97,46 @@
   <div class="pink"><b>If you blank out:</b> go back to the sample input and do it by hand on paper. Whatever steps your hand did — that is your brute force. Code exactly those steps.</div>
 </section>
 
+<section class="view" id="v-toolkit">
+  <h2>Toolkit</h2>
+  <p class="goal">Everything to copy into your notebook. By Day 5 you should be able to write the input template and every pattern below from memory.</p>
+  <h3>Constraints → how fast your code must be</h3>
+  <div class="scroll"><table><thead><tr><th>Largest n</th><th>Allowed</th><th>Usually means</th></tr></thead><tbody>
+    <tr><td class="t">≤ 20</td><td>O(2ⁿ)</td><td>try every subset / recursion</td></tr>
+    <tr><td class="t">≤ 500</td><td>O(n³)</td><td>three nested loops</td></tr>
+    <tr><td class="t">≤ 5,000</td><td>O(n²)</td><td>two nested loops, simple DP</td></tr>
+    <tr><td class="t">≤ 10⁵ – 10⁶</td><td>O(n log n) / O(n)</td><td>sort, hashmap, two pointers, prefix sums, binary search</td></tr>
+    <tr><td class="t">≥ 10⁹</td><td>O(log n) / O(√n)</td><td>maths formula, binary search on the answer</td></tr>
+  </tbody></table></div>
+  <p>Rule of thumb: about 10⁷–10⁸ simple operations per second in C++/Java, fewer in Python — so in Python, aim one notch faster.</p>
+
+  <h3>Pattern triggers</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>If the problem says…</th><th>Try</th></tr></thead><tbody>
+    <tr><td>"how many times", "frequency", "duplicate", "anagram"</td><td>Counter / dict</td></tr>
+    <tr><td>"pair with sum X", "seen before"</td><td>dict of seen values (or two pointers if sorted)</td></tr>
+    <tr><td>"sorted array", "from both ends", "in-place"</td><td>two pointers</td></tr>
+    <tr><td>"longest / shortest subarray or substring with …"</td><td>sliding window</td></tr>
+    <tr><td>"sum of range", "count subarrays with sum K"</td><td>prefix sums (+ dict)</td></tr>
+    <tr><td>"maximum subarray sum"</td><td>Kadane</td></tr>
+    <tr><td>"minimise the maximum", "minimum days / speed / capacity"</td><td>binary search on the answer</td></tr>
+    <tr><td>"next greater / smaller", "brackets", "undo"</td><td>stack</td></tr>
+    <tr><td>"intervals", "meetings", "schedule"</td><td>sort by start (or end), then sweep</td></tr>
+    <tr><td>"pick the best each step", "minimum coins/cookies"</td><td>greedy after sorting (check with examples)</td></tr>
+    <tr><td>"number of ways", "min cost to reach", "choose or skip"</td><td>1D DP</td></tr>
+    <tr><td>"answer modulo 10⁹+7"</td><td>apply % after every add/multiply</td></tr>
+    <tr><td>"primes", "divisors", "gcd"</td><td>sieve, √n loop, math.gcd</td></tr>
+  </tbody></table></div>
+
+  <h3>Code templates</h3>
+  <div id="tpl"></div>
+
+  <h3>Edge-case checklist before every submit</h3>
+  <ul><li>n = 1, n = 0 / empty string</li><li>all elements equal; already sorted; reverse sorted</li><li>negative numbers and zero</li><li>largest values (overflow in C++/Java → use long long / long)</li><li>output format exactly as asked: spaces, newlines, decimals</li><li>multiple test cases: did you reset your variables?</li></ul>
+
+  <h3>Where to learn a pattern fast</h3>
+  <p>Search the problem name + "NeetCode" or "take U forward" on YouTube for a 10–15 minute walkthrough. Watch at 1.5×, then close it and code it yourself. LeetCode's Editorial and Discuss tabs work too.</p>
+</section>
+
 </main>
 <div class="wrap"><footer>Exam pattern details are from candidate reports and prep sites and can change per drive — your exam email is the authority. Problem links go to LeetCode and HackerRank (free accounts).</footer></div>
 </body>
