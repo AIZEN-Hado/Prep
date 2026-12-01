@@ -163,7 +163,60 @@ P(1011,'capacity-to-ship-packages-within-d-days','Capacity To Ship Packages With
 meal('18:50','19:30','Dinner'),
 redo('19:30','21:30'),
 notes('21:30','22:15',['Write the 4 templates (two pointers, sliding window, prefix+dict, binary search on answer) from memory.']),
-sleep('Tomorrow: maths, stacks, greedy, first DP, and your first mini-mock.')]}
+sleep('Tomorrow: maths, stacks, greedy, first DP, and your first mini-mock.')]},
+
+{n:4,date:'2026-12-04',dl:'Fri 4 Dec',title:'Maths, stack, matrix, greedy, first DP + mini-mock',topics:'digits · gcd · sieve · stack · matrix · greedy · 1D DP',
+goal:'Fill the remaining gaps that show up in easy and medium questions, then test yourself under time pressure for the first time.',
+blocks:[
+wake(),
+B('06:45','07:15','review','Morning recall',['2 problems from Day 3 redo list (prefer sliding window). 15 min each.']),
+B('07:15','07:45','learn','Learn: maths toolkit',[
+'Digits: <code>while n: d = n % 10; n //= 10</code>.','<code>math.gcd(a, b)</code>, lcm = a*b // gcd. Prime check up to √n. Sieve of Eratosthenes.','Modulo: <code>MOD = 10**9 + 7</code>, take <code>% MOD</code> after every add/multiply.']),
+meal('07:45','08:05','Breakfast'),
+B('08:05','09:50','solve','Set A — maths',['~12–18 min each.'],[
+P(1281,'subtract-the-product-and-sum-of-digits-of-an-integer','Subtract the Product and Sum of Digits of an Integer','E',10,'Digit loop with %10 and //10. Keep product and sum.'),
+P(258,'add-digits','Add Digits','E',10,'Repeat digit sum until < 10. Bonus: 0 if n==0 else 1 + (n-1) % 9.'),
+P(7,'reverse-integer','Reverse Integer','M',15,'Reverse str(abs(x)), restore the sign, return 0 if outside [-2³¹, 2³¹-1].'),
+P(202,'happy-number','Happy Number','E',15,'Repeat sum of squared digits. Keep a set; seeing a number again means a loop → False.'),
+P(1979,'find-greatest-common-divisor-of-array','Find Greatest Common Divisor of Array','E',8,'math.gcd(min(nums), max(nums)).'),
+P(204,'count-primes','Count Primes','M',20,'Sieve: mark multiples of each prime from p*p. Count unmarked numbers below n.'),
+P(172,'factorial-trailing-zeroes','Factorial Trailing Zeroes','M',15,'Count factors of 5: n//5 + n//25 + n//125 + …',true)]),
+brk('09:50','10:05'),
+B('10:05','10:35','learn','Learn: stack',['Python list as stack: <code>st.append(x)</code>, <code>st.pop()</code>, top is <code>st[-1]</code>, empty check <code>if st:</code>.','Bracket matching. Monotonic stack: keep a stack of indices with decreasing values; pop while the current value is bigger → that’s the "next greater" for the popped ones.']),
+B('10:35','12:20','solve','Set B — stack',['~15–30 min each.'],[
+P(20,'valid-parentheses','Valid Parentheses','E',15,'Push opening brackets. On a closing one, the top must be its partner. Stack must be empty at the end.'),
+P(682,'baseball-game','Baseball Game','E',12,'Follow the 4 rules with a stack of scores. Answer = sum(stack).'),
+P(1047,'remove-all-adjacent-duplicates-in-string','Remove All Adjacent Duplicates In String','E',12,'If stack top equals c, pop; else push. Join the stack.'),
+P(496,'next-greater-element-i','Next Greater Element I','E',20,'Monotonic stack over nums2 to build a dict value → next greater. Then look up nums1.'),
+P(739,'daily-temperatures','Daily Temperatures','M',30,'Stack of indices. While today is warmer than stack top: ans[top] = i - top, pop. Push i.'),
+P(155,'min-stack','Min Stack','M',20,'Store (value, min so far) pairs so getMin is the top’s second item.',true)]),
+B('12:20','13:00','solve','Set C — matrix (quick)',['Grids appear often in Infosys easy questions.'],[
+P(1572,'matrix-diagonal-sum','Matrix Diagonal Sum','E',10,'Sum m[i][i] + m[i][n-1-i]; subtract the centre once if n is odd.'),
+P(867,'transpose-matrix','Transpose Matrix','E',10,'res[j][i] = m[i][j]. Note: result shape is cols × rows.'),
+P(54,'spiral-matrix','Spiral Matrix','M',25,'Four borders top, bottom, left, right. Walk one side, shrink that border, repeat while top<=bottom and left<=right.')]),
+meal('13:00','13:45','Lunch + walk'),
+nap('13:45','14:05'),
+B('14:05','14:35','learn','Learn: greedy',['Sort first, then make the locally best choice at each step.','Before trusting a greedy idea, test it on 2–3 small examples by hand — try to break it.']),
+B('14:35','16:20','solve','Set D — greedy',['~15–30 min each.'],[
+P(455,'assign-cookies','Assign Cookies','E',15,'Sort both. Give each child the smallest cookie that satisfies them (two pointers).'),
+P(860,'lemonade-change','Lemonade Change','E',15,'Count $5 and $10 notes. For $20, prefer giving 10+5 over 5+5+5.'),
+P(55,'jump-game','Jump Game','M',25,'Track farthest reachable index. If i > farthest at any point → False.'),
+P(435,'non-overlapping-intervals','Non-overlapping Intervals','M',30,'Sort by END. Keep an interval if its start >= last kept end; otherwise count it as removed.'),
+P(134,'gas-station','Gas Station','M',30,'If total gas < total cost → -1. Else walk with a tank; whenever it goes negative, start = i+1 and reset tank.',true)]),
+brk('16:20','16:35'),
+B('16:35','17:20','learn','Learn: 1D dynamic programming',['Ask: "what is the answer for the first i items, using answers for smaller i?" Write that line (the recurrence) on paper <b>before</b> coding.','Steps: define dp[i] → base cases → recurrence → loop → answer. Template in Toolkit.']),
+B('17:20','18:50','solve','Set E — first DP',['~15–25 min each. Write dp[i] = … on paper first.'],[
+P(70,'climbing-stairs','Climbing Stairs','E',15,'dp[i] = dp[i-1] + dp[i-2], dp[1]=1, dp[2]=2.'),
+P(746,'min-cost-climbing-stairs','Min Cost Climbing Stairs','E',20,'dp[i] = cost[i] + min(dp[i-1], dp[i-2]). Answer = min of the last two.'),
+P(1137,'n-th-tribonacci-number','N-th Tribonacci Number','E',10,'Like Fibonacci with three previous terms.'),
+P(198,'house-robber','House Robber','M',25,'dp[i] = max(dp[i-1], dp[i-2] + nums[i]) — skip this house or rob it.')]),
+meal('18:50','19:30','Dinner'),
+B('19:30','21:00','mock','MINI-MOCK — 90 minutes, timer on, no hints',['Phone in another room. Write each as a <b>full stdin program</b> in your own editor first. Invent the input format: line 1 = n (and k), line 2 = the array.','Follow the Exam tab’s steps: read both, input code first, brute force first, then optimise. Only after 90 min, check on LeetCode.'],[
+P(1732,'find-the-highest-altitude','Find the Highest Altitude','E',20,'Running sum starting at 0; answer = max of all running values (including 0).'),
+P(1423,'maximum-points-you-can-obtain-from-cards','Maximum Points You Can Obtain from Cards','M',60,'Taking k from the ends = total − (minimum sum of a window of size n−k in the middle). Fixed sliding window.')]),
+B('21:00','21:45','review','Review mini-mock + redo',['What went wrong — input? pattern? edge case? time? Write it in Mistakes.','Re-code anything you missed. Then the top 2 of your redo list.']),
+notes('21:45','22:15',['Write your top 5 mistakes so far on a separate page: this becomes tomorrow’s cheat sheet.']),
+sleep('Tomorrow is two full exam simulations.')]}
 ];
 
 const TPL=[
