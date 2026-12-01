@@ -27,3 +27,10 @@ header.top h1{font-size:clamp(38px,6.4vw,68px);line-height:1;margin:0 0 20px;fon
 .meta b{color:var(--ink);font-weight:500}
 .sep{display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--faint);vertical-align:middle;margin:0 12px}
 @media(max-width:680px){.hero{grid-template-columns:1fr;gap:20px}.count{text-align:left;display:flex;align-items:baseline;gap:12px}.count b{display:inline}}
+nav.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--mut);font-size:15px;min-height:52px;display:flex;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s}
+nav.tabs a:hover{color:var(--ink)}
+nav.tabs a.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:500}
+nav.tabs a .d{display:none}
