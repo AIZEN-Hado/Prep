@@ -278,5 +278,33 @@ nums = list(map(int, data[2:2 + r * c]))
 grid = [nums[i * c:(i + 1) * c] for i in range(r)]
 
 # a line of text with spaces: use input() instead
-# s = input().strip()`]
+# s = input().strip()`],
+['C++ input template',`#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n;
+    cin >> n;
+    vector<long long> a(n);
+    for (auto &x : a) cin >> x;
+    long long ans = 0;
+    for (auto x : a) ans += x;
+    cout << ans;
+    return 0;
+}`],
+['Java input template',`import java.util.*;
+import java.io.*;
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StreamTokenizer st = new StreamTokenizer(br);
+        st.nextToken(); int n = (int) st.nval;
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) { st.nextToken(); a[i] = (long) st.nval; }
+        long ans = 0;
+        for (long x : a) ans += x;
+        System.out.println(ans);
+    }
+}`]
 ];
