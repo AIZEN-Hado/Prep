@@ -306,5 +306,33 @@ public class Main {
         for (long x : a) ans += x;
         System.out.println(ans);
     }
-}`]
+}`],
+['Counting and the complement trick',`from collections import Counter, defaultdict
+cnt = Counter(arr)              # cnt[x] = how many times x appears
+groups = defaultdict(list)      # groups[key].append(item)
+
+def two_sum(nums, target):
+    seen = {}
+    for i, x in enumerate(nums):
+        if target - x in seen:
+            return [seen[target - x], i]
+        seen[x] = i`],
+['Two pointers (sorted array)',`l, r = 0, len(a) - 1
+while l < r:
+    s = a[l] + a[r]
+    if s == target:
+        break
+    elif s < target:
+        l += 1
+    else:
+        r -= 1`],
+['Sliding window (variable size)',`left = 0
+best = 0
+window = 0
+for right in range(len(a)):
+    window += a[right]            # add the new element
+    while window > LIMIT:         # window broke the rule
+        window -= a[left]
+        left += 1
+    best = max(best, right - left + 1)`]
 ];
