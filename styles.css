@@ -34,3 +34,9 @@ nav.tabs a{flex:none;text-decoration:none;color:var(--mut);font-size:15px;min-he
 nav.tabs a:hover{color:var(--ink)}
 nav.tabs a.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:500}
 nav.tabs a .d{display:none}
+section.view{padding:clamp(36px,6vw,64px) 0 72px}
+h2{font-size:clamp(32px,4.8vw,46px);line-height:1.04;margin:0 0 12px;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+h3{font-size:19px;margin:48px 0 12px;font-weight:600;letter-spacing:-.015em}
+.goal{font-size:18px;max-width:58ch;color:var(--mut);margin:0 0 8px}
+.goal b{color:var(--ink);font-weight:500}
+footer{color:var(--faint);font-size:13px;padding:28px 0 48px;border-top:1px solid var(--line)}
