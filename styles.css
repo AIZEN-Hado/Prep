@@ -50,6 +50,8 @@ h3{font-size:19px;margin:48px 0 12px;font-weight:600;letter-spacing:-.015em}
 .goal b{color:var(--ink);font-weight:500}
 footer{color:var(--faint);font-size:13px;padding:28px 0 48px;border-top:1px solid var(--line)}
 section.view{display:none}section.view.on{display:block}
+section.view.on{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .box{background:var(--soft);border-radius:16px;padding:24px 24px 14px;margin:0}
 .box ol{padding-left:20px;margin:0 0 8px;color:var(--mut)}.box li{margin:0 0 10px}.box li b{color:var(--ink);font-weight:500}
 .pink{background:var(--acs);border-radius:16px;padding:20px 24px;margin:20px 0;color:var(--ink)}
@@ -121,3 +123,5 @@ input[type=text]:focus{border-color:var(--faint);outline:none}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--ink)}
 .empty{color:var(--faint);padding:14px 0}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
