@@ -334,5 +334,32 @@ for right in range(len(a)):
     while window > LIMIT:         # window broke the rule
         window -= a[left]
         left += 1
-    best = max(best, right - left + 1)`]
+    best = max(best, right - left + 1)`],
+['Prefix sums + count subarrays with sum k',`p = [0]
+for x in a:
+    p.append(p[-1] + x)
+# sum of a[l..r] = p[r + 1] - p[l]
+
+count = {0: 1}
+pref = ans = 0
+for x in a:
+    pref += x
+    ans += count.get(pref - k, 0)
+    count[pref] = count.get(pref, 0) + 1`],
+['Kadane (maximum subarray sum)',`cur = best = a[0]
+for x in a[1:]:
+    cur = max(x, cur + x)
+    best = max(best, cur)`],
+['Binary search on the answer',`def feasible(x):
+    # can we do it with value x? (e.g. days needed <= D)
+    return True
+
+lo, hi = LOW, HIGH
+while lo < hi:
+    mid = (lo + hi) // 2
+    if feasible(mid):
+        hi = mid          # mid works, try smaller
+    else:
+        lo = mid + 1      # mid fails, go bigger
+answer = lo`]
 ];
