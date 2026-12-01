@@ -56,6 +56,7 @@ function route(){
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
   const on=document.querySelector('#tabs a.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+  if(v==='redo')renderRedo();
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
@@ -63,12 +64,34 @@ window.addEventListener('hashchange',route);
 function refresh(){
   const all=Object.values(ALL);const solved=all.filter(p=>S.done[p.k]).length;
   document.getElementById('solved').textContent=solved+' / '+all.length;
+  document.getElementById('redoN').textContent=Object.keys(S.redo).filter(k=>S.redo[k]).length+S.custom.length;
   DAYS.forEach(d=>{const ps=d.blocks.flatMap(b=>b.probs);const n=ps.filter(p=>S.done[p.k]).length;
     document.getElementById('dp'+d.n).textContent=n+' / '+ps.length+' solved';document.getElementById('db'+d.n).style.width=(100*n/ps.length)+'%'});
   document.querySelectorAll('.pr[data-k]').forEach(li=>{const k=li.dataset.k;li.classList.toggle('done',!!S.done[k]);
     const cb=li.querySelector('[data-act=done]');if(cb)cb.checked=!!S.done[k]});
+  document.querySelectorAll('.pr[data-k] [data-act=redo]').forEach(b=>{const k=b.closest('[data-k]').dataset.k;
+    b.classList.toggle('on',!!S.redo[k]);b.textContent='\u21ba '+(S.redo[k]?'On redo':'Redo');b.setAttribute('aria-pressed',S.redo[k]?'true':'false')});
 }
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.act==='done'){const k=t.closest('[data-k]').dataset.k;S.done[k]=t.checked;save();refresh()}});
+// ---- redo list ----
+function renderRedo(){
+  const items=Object.keys(S.redo).filter(k=>S.redo[k]&&ALL[k]).map(k=>ALL[k]);
+  document.getElementById('redoList').innerHTML=items.length?items.map(p=>probHTML(p,false)).join(''):'<li class="empty">Nothing yet. Tap ↺ Redo on any problem you needed help with.</li>';
+  document.getElementById('customList').innerHTML=S.custom.map((c,i)=>`<li class="pr"><div class="row"><span style="flex:1">${esc(c)}</span><button type="button" class="rd" data-del="${i}">Remove</button></div></li>`).join('');
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button[data-act=redo]');if(!t)return;
+  const k=t.closest('[data-k]').dataset.k;S.redo[k]=!S.redo[k];save();renderRedo();refresh();
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button[data-del]');if(!t)return;
+  S.custom.splice(+t.dataset.del,1);save();renderRedo();refresh();
+});
+document.getElementById('addForm').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('addIn').value.trim();if(!v)return;S.custom.push(v);document.getElementById('addIn').value='';save();renderRedo();refresh()});
+let armed=false;
+document.getElementById('resetBtn').addEventListener('click',e=>{const m=document.getElementById('resetMsg');
+  if(!armed){armed=true;e.target.textContent='Tap again to confirm';m.textContent='This clears every tick and your redo list.';setTimeout(()=>{armed=false;e.target.textContent='Clear all progress on this device';m.textContent=''},4000);return}
+  S={done:{},redo:{},custom:[]};save();renderRedo();refresh();armed=false;e.target.textContent='Clear all progress on this device';m.textContent='Cleared.'});
 
-refresh();route();
+renderRedo();refresh();route();
 }
