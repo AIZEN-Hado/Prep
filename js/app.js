@@ -59,6 +59,16 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
+// ---- progress ----
+function refresh(){
+  const all=Object.values(ALL);const solved=all.filter(p=>S.done[p.k]).length;
+  document.getElementById('solved').textContent=solved+' / '+all.length;
+  DAYS.forEach(d=>{const ps=d.blocks.flatMap(b=>b.probs);const n=ps.filter(p=>S.done[p.k]).length;
+    document.getElementById('dp'+d.n).textContent=n+' / '+ps.length+' solved';document.getElementById('db'+d.n).style.width=(100*n/ps.length)+'%'});
+  document.querySelectorAll('.pr[data-k]').forEach(li=>{const k=li.dataset.k;li.classList.toggle('done',!!S.done[k]);
+    const cb=li.querySelector('[data-act=done]');if(cb)cb.checked=!!S.done[k]});
+}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.act==='done'){const k=t.closest('[data-k]').dataset.k;S.done[k]=t.checked;save();refresh()}});
 
-route();
+refresh();route();
 }
