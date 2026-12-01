@@ -44,4 +44,21 @@ document.addEventListener('click',e=>{
   const code=TPL[+t.dataset.i][1];
   try{navigator.clipboard.writeText(code).then(()=>{t.textContent='Copied';setTimeout(()=>t.textContent='Copy',1500)},()=>{t.textContent='Select & copy'})}catch(err){t.textContent='Select & copy'}
 });
+// ---- tabs and hash routing ----
+const pad=n=>String(n).padStart(2,'0');
+function todayKey(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+const tabs=[['plan','Plan',''],...DAYS.map(d=>['day'+d.n,'Day '+d.n,d.dl.slice(4)]),['exam','Exam','6 Dec'],['toolkit','Toolkit',''],['redo','Redo','']];
+document.getElementById('tabs').innerHTML=tabs.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[1]}${t[2]?`<span class="d">${t[2]}</span>`:''}</a>`).join('');
+
+function route(){
+  let v=(location.hash||'').slice(1);
+  if(!tabs.some(t=>t[0]===v)){const d=DAYS.find(x=>x.date===todayKey());v=location.hash?'plan':(d?'day'+d.n:(todayKey()==='2026-12-06'?'exam':'plan'))}
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  const on=document.querySelector('#tabs a.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+route();
 }
