@@ -18,6 +18,9 @@ A minute-by-minute study plan for the **Infosys Specialist Programmer (SP)** and
 ![Dependencies](https://img.shields.io/badge/dependencies-0-0a7d55?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-0a7d55?style=flat-square)
 
+<br>
+
+<img src="docs/screenshots/hero-light.png" alt="Home screen: headline, countdown and five-day progress strip" width="900">
 
 </div>
 
@@ -76,6 +79,20 @@ Most prep advice says *"practise DSA"*. This page says **what to do at 09:20 on 
 125 ─ 165 min   Third problem. Brute force for the small test cases.
 165 ─ 180 min   Fix failing edge cases. No rewrites in the last 5 minutes.
 ```
+
+<br>
+
+## 📸 Screenshots
+
+<div align="center">
+
+| Schedule | Phone · dark | Phone · light |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/schedule-light.png" width="420"> | <img src="docs/screenshots/mobile-dark.png" width="200"> | <img src="docs/screenshots/mobile-light.png" width="200"> |
+
+<img src="docs/screenshots/toolkit-dark.png" alt="Toolkit with code templates in dark mode" width="860">
+
+</div>
 
 <br>
 
