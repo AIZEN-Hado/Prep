@@ -64,6 +64,7 @@ window.addEventListener('hashchange',route);
 function refresh(){
   const all=Object.values(ALL);const solved=all.filter(p=>S.done[p.k]).length;
   document.getElementById('solved').textContent=solved+' / '+all.length;
+  renderStrip();
   document.getElementById('redoN').textContent=Object.keys(S.redo).filter(k=>S.redo[k]).length+S.custom.length;
   DAYS.forEach(d=>{const ps=d.blocks.flatMap(b=>b.probs);const n=ps.filter(p=>S.done[p.k]).length;
     document.getElementById('dp'+d.n).textContent=n+' / '+ps.length+' solved';document.getElementById('db'+d.n).style.width=(100*n/ps.length)+'%'});
@@ -92,6 +93,13 @@ let armed=false;
 document.getElementById('resetBtn').addEventListener('click',e=>{const m=document.getElementById('resetMsg');
   if(!armed){armed=true;e.target.textContent='Tap again to confirm';m.textContent='This clears every tick and your redo list.';setTimeout(()=>{armed=false;e.target.textContent='Clear all progress on this device';m.textContent=''},4000);return}
   S={done:{},redo:{},custom:[]};save();renderRedo();refresh();armed=false;e.target.textContent='Clear all progress on this device';m.textContent='Cleared.'});
+// ---- five-day strip ----
+function renderStrip(){
+  const tk=todayKey();
+  const items=DAYS.map(d=>{const ps=d.blocks.flatMap(b=>b.probs);const n=ps.filter(p=>S.done[p.k]).length;return {h:'#day'+d.n,l:'Day '+d.n,dt:d.dl.slice(4),pct:100*n/ps.length,today:d.date===tk}});
+  items.push({h:'#exam',l:'Exam',dt:'6 Dec',pct:0,today:tk==='2026-12-06'});
+  document.getElementById('strip').innerHTML=items.map(x=>`<a class="sd${x.today?' today':''}" href="${x.h}"><i><em style="width:${x.pct}%"></em></i><span class="sl">${x.l}</span><span class="sdate">${x.dt}</span></a>`).join('');
+}
 
 renderRedo();refresh();route();
 }
