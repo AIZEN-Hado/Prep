@@ -119,7 +119,51 @@ P(179,'largest-number','Largest Number','M',35,'Sort strings with compare: a bef
 meal('18:50','19:30','Dinner'),
 redo('19:30','21:30','Then 2 leftovers from Day 1 if any.'),
 notes('21:30','22:15',['Copy the constraint → speed table from Toolkit by hand.']),
-sleep('Tomorrow: two pointers and sliding window.')]}
+sleep('Tomorrow: two pointers and sliding window.')]},
+
+{n:3,date:'2026-12-03',dl:'Thu 3 Dec',title:'Two pointers, sliding window, prefix sums, binary search',topics:'two pointers · sliding window · prefix sums · Kadane · binary search on the answer',
+goal:'These four patterns cover most Infosys medium questions. By tonight you know which one a problem needs from its wording.',
+blocks:[
+wake(),
+B('06:45','07:15','review','Morning recall',['1 problem from Day 1 and 1 from Day 2 redo list. 15 min each.']),
+B('07:15','08:15','learn','Learn: two pointers & sliding window',[
+'<span class="mn">07:15–07:35</span> Two pointers from both ends on a sorted array (pair sum). Write pointer for in-place filtering.',
+'<span class="mn">07:35–08:00</span> Sliding window: grow <code>right</code> every step; <b>while</b> the window breaks the rule, shrink <code>left</code>; record the answer. Type the template from Toolkit.',
+'<span class="mn">08:00–08:15</span> Fixed-size window: add the new element, remove the one leaving.']),
+meal('08:15','08:35','Breakfast'),
+B('08:35','10:45','solve','Set A — two pointers',['Easy ~15 min, medium ~35 min.'],[
+P(283,'move-zeroes','Move Zeroes','E',15,'Write pointer for non-zeros, then fill the rest with zeros.'),
+P(167,'two-sum-ii-input-array-is-sorted','Two Sum II – Input Array Is Sorted','M',20,'l=0, r=n-1. Sum too big → r -= 1, too small → l += 1. Return 1-based indices.'),
+P(121,'best-time-to-buy-and-sell-stock','Best Time to Buy and Sell Stock','E',15,'Track lowest price so far; best = max(best, price - lowest).'),
+P(11,'container-with-most-water','Container With Most Water','M',30,'l, r at the ends. Area = min(h[l],h[r]) * (r-l). Move the shorter side inward.'),
+P(15,'3sum','3Sum','M',40,'Sort. Fix i, two-pointer on the rest. Skip duplicate values for i, l and r.')]),
+brk('10:45','11:00'),
+B('11:00','13:30','solve','Set B — sliding window',['These are classic Infosys mediums. ~30–40 min each.'],[
+P(643,'maximum-average-subarray-i','Maximum Average Subarray I','E',15,'Sum of first k. Slide: add nums[i], subtract nums[i-k]. Track max sum, divide by k at the end.'),
+P(3,'longest-substring-without-repeating-characters','Longest Substring Without Repeating Characters','M',35,'Window with a set. While s[r] is in the set, remove s[l], l += 1. Then add s[r]; best = max(best, r-l+1).'),
+P(209,'minimum-size-subarray-sum','Minimum Size Subarray Sum','M',30,'Add nums[r]. While sum >= target: record r-l+1, subtract nums[l], l += 1.'),
+P(1004,'max-consecutive-ones-iii','Max Consecutive Ones III','M',30,'Count zeros in the window. While zeros > k, shrink from left. Answer = longest window.')]),
+meal('13:30','14:15','Lunch + walk'),
+nap('14:15','14:35'),
+B('14:35','15:20','learn','Learn: prefix sums & Kadane',[
+'<code>p[0]=0; p[i+1]=p[i]+a[i]</code> → sum of a[l..r] = <code>p[r+1]-p[l]</code> in O(1).',
+'Count subarrays with sum K: keep a dict of how often each prefix sum appeared, start with <code>{0: 1}</code>, add <code>count[pref-k]</code> each step.',
+'Kadane: <code>cur = max(x, cur + x); best = max(best, cur)</code>.']),
+B('15:20','17:05','solve','Set C — prefix sums',['~20–35 min each.'],[
+P(303,'range-sum-query-immutable','Range Sum Query – Immutable','E',15,'Build prefix array in __init__. sumRange = p[r+1] - p[l].'),
+P(724,'find-pivot-index','Find Pivot Index','E',20,'total = sum. Walk with left sum; pivot when left == total - left - nums[i].'),
+P(53,'maximum-subarray','Maximum Subarray','M',25,'Kadane: cur = max(x, cur+x); best = max(best, cur). Start best = nums[0].'),
+P(560,'subarray-sum-equals-k','Subarray Sum Equals K','M',35,'count = {0:1}. pref += x; ans += count.get(pref-k, 0); count[pref] += 1.')]),
+brk('17:05','17:20'),
+B('17:20','18:50','solve','Set D — binary search (incl. "binary search on the answer")',['<span class="mn">17:20–17:35</span> Learn: lo/hi/mid loop; then the idea "guess an answer, check if it works, halve the range". Template in Toolkit.','Then ~15–30 min per problem.'],[
+P(704,'binary-search','Binary Search','E',12,'lo=0, hi=n-1; while lo <= hi: mid=(lo+hi)//2; move lo or hi.'),
+P(35,'search-insert-position','Search Insert Position','E',12,'Same loop; when it ends, lo is the insert position.'),
+P(875,'koko-eating-bananas','Koko Eating Bananas','M',30,'Binary search speed in [1, max(piles)]. Feasible if sum(ceil(p/s)) <= h. Find the smallest feasible.'),
+P(1011,'capacity-to-ship-packages-within-d-days','Capacity To Ship Packages Within D Days','M',30,'Binary search capacity in [max(w), sum(w)]. Greedy: count days needed by filling each day until it overflows.')]),
+meal('18:50','19:30','Dinner'),
+redo('19:30','21:30'),
+notes('21:30','22:15',['Write the 4 templates (two pointers, sliding window, prefix+dict, binary search on answer) from memory.']),
+sleep('Tomorrow: maths, stacks, greedy, first DP, and your first mini-mock.')]}
 ];
 
 const TPL=[
