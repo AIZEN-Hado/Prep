@@ -8,3 +8,10 @@
 --E:light-dark(#0a7d55,#3ddc97);--M:light-dark(#b45309,#f5a524);--H:light-dark(#be123c,#fb7185)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Geist",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--faint)}
+a:hover{text-decoration-color:currentColor}
+code{font-family:"Geist Mono",ui-monospace,monospace;font-size:.86em;background:var(--soft);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+ul{color:var(--mut)}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(5vw,18px)}
