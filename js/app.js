@@ -19,7 +19,7 @@ function probHTML(p,hideHint){
 
 function dayHTML(d){
   const ps=d.blocks.flatMap(b=>b.probs);
-  return `<h2>Day ${d.n} · ${esc(d.dl)}</h2><p style="margin:0 0 6px;font-weight:700">${esc(d.title)}</p>
+  return `<h2>${esc(d.lab)} · ${esc(d.dl)}</h2><p style="margin:0 0 6px;font-weight:700">${esc(d.title)}</p>
   <div class="daybar"><span id="dp${d.n}">0 / ${ps.length}</span><div class="bar"><i id="db${d.n}"></i></div></div>
   <p class="goal">${esc(d.goal)}</p>
   <ol class="sched">${d.blocks.map((b,i)=>`<li class="blk" data-day="${d.n}" data-s="${b.s}" data-e="${b.e}">
@@ -28,13 +28,13 @@ function dayHTML(d){
    ${b.steps.length?`<ul class="steps">${b.steps.map(s=>`<li>${s}</li>`).join('')}</ul>`:''}
    ${b.probs.length?`<ul class="probs">${b.probs.map(p=>probHTML(p,b.type==='mock')).join('')}</ul>`:''}
    </div></li>`).join('')}</ol>
-  <p style="margin-top:22px">${d.n<5?`<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#day${d.n+1}">Next: Day ${d.n+1} →</a>`:`<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#exam">Next: Exam day →</a>`}</p>`;
+  <p style="margin-top:22px">${d.n<DAYS.length?`<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#day${d.n+1}">Next: ${esc(DAYS[d.n].lab)} →</a>`:`<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#exam">Next: Exam day →</a>`}</p>`;
 }
 
 DAYS.forEach(d=>{document.getElementById('v-day'+d.n).innerHTML=dayHTML(d)});
 // ---- overview table, code templates, copy buttons ----
 document.getElementById('glance').innerHTML=DAYS.map(d=>{const ps=d.blocks.flatMap(b=>b.probs);const core=ps.filter(p=>!p.bonus).length;
- return `<tr><td><a href="#day${d.n}">Day ${d.n}</a></td><td>${esc(d.dl)}</td><td>${esc(d.topics)}</td><td>${core} core${ps.length>core?' + '+(ps.length-core)+' bonus':''}</td></tr>`}).join('')+
+ return `<tr><td><a href="#day${d.n}">${esc(d.lab)}</a></td><td>${esc(d.dl)}</td><td>${esc(d.topics)}</td><td>${core} core${ps.length>core?' + '+(ps.length-core)+' bonus':''}</td></tr>`}).join('')+
  '<tr><td><a href="#exam">Exam</a></td><td>Sun 6 Dec</td><td>Warm-up, cheat sheet, the 180-minute plan</td><td>—</td></tr>';
 
 document.getElementById('tpl').innerHTML=TPL.map((t,i)=>`<div style="margin:14px 0"><b>${esc(t[0])}</b><pre><button type="button" class="cp" data-i="${i}">Copy</button><code id="code${i}"></code></pre></div>`).join('');
@@ -47,7 +47,7 @@ document.addEventListener('click',e=>{
 // ---- tabs and hash routing ----
 const pad=n=>String(n).padStart(2,'0');
 function todayKey(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
-const tabs=[['plan','Plan',''],...DAYS.map(d=>['day'+d.n,'Day '+d.n,d.dl.slice(4)]),['exam','Exam','6 Dec'],['toolkit','Toolkit',''],['redo','Redo','']];
+const tabs=[['plan','Plan',''],...DAYS.map(d=>['day'+d.n,d.lab,d.dl.slice(4)]),['exam','Exam','6 Dec'],['toolkit','Toolkit',''],['redo','Redo','']];
 document.getElementById('tabs').innerHTML=tabs.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[1]}${t[2]?`<span class="d">${t[2]}</span>`:''}</a>`).join('');
 
 function route(){
@@ -96,7 +96,7 @@ document.getElementById('resetBtn').addEventListener('click',e=>{const m=documen
 // ---- five-day strip ----
 function renderStrip(){
   const tk=todayKey();
-  const items=DAYS.map(d=>{const ps=d.blocks.flatMap(b=>b.probs);const n=ps.filter(p=>S.done[p.k]).length;return {h:'#day'+d.n,l:'Day '+d.n,dt:d.dl.slice(4),pct:100*n/ps.length,today:d.date===tk}});
+  const items=DAYS.map(d=>{const ps=d.blocks.flatMap(b=>b.probs);const n=ps.filter(p=>S.done[p.k]).length;return {h:'#day'+d.n,l:d.lab,dt:d.dl.slice(4),pct:100*n/ps.length,today:d.date===tk}});
   items.push({h:'#exam',l:'Exam',dt:'6 Dec',pct:0,today:tk==='2026-12-06'});
   document.getElementById('strip').innerHTML=items.map(x=>`<a class="sd${x.today?' today':''}" href="${x.h}"><i><em style="width:${x.pct}%"></em></i><span class="sl">${x.l}</span><span class="sdate">${x.dt}</span></a>`).join('');
 }
